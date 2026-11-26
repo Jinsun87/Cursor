@@ -111,7 +111,7 @@ function RegisterForm() {
             ) : null}
             <label className="flex items-center gap-2 text-sm">
               <input name="newsletter" type="checkbox" className="h-5 w-5" />
-              Email me when new books are read aloud
+              Send me the Lampstand Weekly, free on Sundays
             </label>
             {error ? <p className="text-sm text-red-300">{error}</p> : null}
             <button type="submit" className="btn btn-primary" disabled={busy || !accountsAvailable}>

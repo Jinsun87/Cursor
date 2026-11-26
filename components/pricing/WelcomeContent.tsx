@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useApp } from "@/lib/store";
 import { InstallGuide } from "@/components/install/InstallGuide";
+import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 
 /**
  * After checkout: thanks, how to put Lampstand on the home screen, what Pro
@@ -69,6 +70,12 @@ export function WelcomeContent() {
         >
           Walk with it today
         </Link>
+      </div>
+
+      <div className="mt-10 rounded-2xl border border-[var(--line)] p-5 text-left">
+        <p className="font-display text-xl text-[var(--ink)]">Get the Lampstand Weekly</p>
+        <p className="mb-4 mt-1 text-sm text-[var(--muted)]">A verse, a chapter and a story to fall asleep to, every Sunday.</p>
+        <NewsletterSignup source="welcome" defaultEmail={user?.email ?? ""} cta="Subscribe" />
       </div>
 
       <p className="mt-8 text-xs text-[var(--muted)]">

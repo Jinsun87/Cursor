@@ -88,6 +88,9 @@ export default function PrivacyPage() {
         <p className="text-sm text-[var(--muted)]">
           <strong className="text-[var(--ink)]">Meta (Facebook and Instagram) ads.</strong> To learn which of our ads bring people to Lampstand, we use the Meta Pixel and Meta&apos;s Conversions API. They tell Meta when someone who saw an ad starts listening, creates an account, starts a free trial or subscribes. Your email address and account id are sent only as one-way hashes, never in plain text. In Europe we ask before turning this on. Anywhere, you can switch it off below, and you can manage ad settings in your Meta account.
         </p>
+        <p className="text-sm text-[var(--muted)]">
+          <strong className="text-[var(--ink)]">Newsletter.</strong> If you sign up for the Lampstand Weekly, or tick the newsletter box when you create an account, your email address (and first name, if you give one) is kept by our email provider Kit (kit.com), which sends the newsletter. Every email has a link to unsubscribe, and you can ask us to delete your address at any time.
+        </p>
         <AdConsentChoice />
         <p className="text-sm text-[var(--muted)]">
           <strong className="text-[var(--ink)]">Cookies we set ourselves</strong> are only the ones needed to keep you signed in.

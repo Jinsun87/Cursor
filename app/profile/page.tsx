@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useApp } from "@/lib/store";
 import { SERIES } from "@/lib/catalog";
 import { ListeningSummary } from "@/components/profile/ListeningSummary";
+import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 
 export default function ProfilePage() {
   const { user, logout, ready } = useApp();
@@ -78,6 +79,15 @@ export default function ProfilePage() {
         </div>
       ) : null}
       <ListeningSummary />
+      {user.newsletter ? null : (
+        <section className="mt-10 rounded-2xl border p-5" style={{ borderColor: "var(--line)" }}>
+          <h2 className="font-display text-xl">The Lampstand Weekly</h2>
+          <p className="mb-4 mt-1 text-sm" style={{ color: "var(--muted)" }}>
+            A verse for your week, a chapter to hear and a Bible story, free every Sunday.
+          </p>
+          <NewsletterSignup source="profile" defaultEmail={user.email ?? ""} cta="Subscribe" />
+        </section>
+      )}
       <h2 className="mt-10 font-display text-2xl">Quizzes</h2>
       <dl className="mt-3 grid grid-cols-2 gap-4 text-sm">
         <div className="rounded-2xl border border-pine-700 p-4">

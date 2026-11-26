@@ -3,6 +3,7 @@ import { QUIZZES, SERIES } from "@/lib/catalog";
 import { CANONICAL_ORIGIN } from "@/lib/site";
 import { PLAN_PAGES } from "@/lib/plan/landing";
 import { BIBLE_WORDS } from "@/content/bible-words";
+import { issueDatesUntil } from "@/lib/newsletter/issue";
 
 type Entry = { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] };
 
@@ -17,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/lampstand-in-the-bible", priority: 0.7, changeFrequency: "monthly" },
     { path: "/bible-words", priority: 0.6, changeFrequency: "monthly" },
     ...BIBLE_WORDS.map((w) => ({ path: `/bible-words/${w.slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
+    { path: "/newsletter", priority: 0.6, changeFrequency: "weekly" },
+    ...issueDatesUntil().map((d) => ({ path: `/newsletter/${d}`, priority: 0.4, changeFrequency: "yearly" as const })),
     { path: "/pricing", priority: 0.6, changeFrequency: "monthly" },
     { path: "/open", priority: 0.5, changeFrequency: "weekly" },
     { path: "/premium", priority: 0.5, changeFrequency: "monthly" },

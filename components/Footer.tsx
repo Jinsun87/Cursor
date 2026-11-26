@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
@@ -17,6 +18,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/pricing", label: "Pricing" },
       { href: "/pricing#founding", label: "Founding members" },
+      { href: "/newsletter", label: "Weekly newsletter" },
       { href: "/open", label: "The open book" },
       { href: "/lampstand-in-the-bible", label: "The lampstand in the Bible" },
       { href: "/donate", label: "Donate" },
@@ -47,6 +49,10 @@ export function Footer() {
           <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
             Independent: not a church, and not affiliated with any denomination.
           </p>
+          <p className="mb-2 mt-5 text-sm font-semibold" style={{ color: "var(--gold)" }}>
+            The Lampstand Weekly, free on Sundays
+          </p>
+          <NewsletterSignup source="footer" compact cta="Subscribe" />
         </div>
         {COLUMNS.map((col) => (
           <nav key={col.title} className="text-sm" aria-label={col.title}>
