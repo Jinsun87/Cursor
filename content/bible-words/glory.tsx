@@ -119,7 +119,7 @@ export const GLORY: BibleWord = {
     },
     {
       q: "Where can I hear Exodus and John read aloud?",
-      a: "In Lampstand, the daily audio Bible. Exodus, the Psalms and the Gospel of John are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Genesis is free to hear, every chapter.",
+      a: "In Lampstand, the daily audio Bible. Exodus, the Psalms and the Gospel of John are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Walk is free for every chapter; Sleep is part of Premium, and Genesis is free in both.",
     },
   ],
   cta: {
@@ -128,7 +128,7 @@ export const GLORY: BibleWord = {
       <>
         Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
         <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. All 40
-        chapters of Exodus are ready to hear.
+        chapters of Exodus are ready to hear. Walk is free for every chapter.
       </>
     ),
   },

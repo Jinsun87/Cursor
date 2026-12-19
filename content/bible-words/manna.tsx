@@ -116,7 +116,7 @@ export const MANNA: BibleWord = {
     },
     {
       q: "Where can I hear Exodus 16 and John 6 read aloud?",
-      a: "In Lampstand, the daily audio Bible. Exodus and the Gospel of John are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Genesis is free to hear, every chapter.",
+      a: "In Lampstand, the daily audio Bible. Exodus and the Gospel of John are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Walk is free for every chapter; Sleep is part of Premium, and Genesis is free in both.",
     },
   ],
   cta: {
@@ -125,7 +125,7 @@ export const MANNA: BibleWord = {
       <>
         Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
         <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. Exodus
-        and the Gospel of John are ready to hear.
+        and the Gospel of John are ready to hear. Walk is free for every chapter.
       </>
     ),
   },

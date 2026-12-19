@@ -55,17 +55,17 @@ export default function BibleWordsIndex() {
         <h2 id="cta">Hear the words where they belong</h2>
         <p>
           Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
-          <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene.
+          <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. Walk is free for every chapter.
         </p>
         <div className="ls-cta-actions">
-          <Link href="/pricing" className="ls-cta-primary">
-            Start your 7-day free trial
+          <Link href="/?tab=walk" className="ls-cta-primary">
+            Listen free in Walk
           </Link>
-          <Link href="/?tab=sleep" className="ls-cta-secondary">
-            Or listen to Genesis free
+          <Link href="/pricing" className="ls-cta-secondary">
+            Or try Sleep free for 7 days
           </Link>
         </div>
-        <p className="ls-cta-note">7 days free on either plan. Cancel any time.</p>
+        <p className="ls-cta-note">Walk is free, no card needed. Sleep comes with Premium: 7 days free on either plan, cancel any time.</p>
       </aside>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

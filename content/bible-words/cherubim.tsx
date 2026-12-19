@@ -121,7 +121,7 @@ export const CHERUBIM: BibleWord = {
     },
     {
       q: "Where can I hear Genesis and Exodus read aloud?",
-      a: "In Lampstand, the daily audio Bible. Genesis is free to hear, every chapter, in Walk by day and Sleep by night. Exodus and the Psalms are ready too, with the text on screen and a painting for each scene.",
+      a: "In Lampstand, the daily audio Bible. Every chapter is free to hear in Walk by day, and Genesis is free in Sleep by night too. Exodus and the Psalms are ready, with the text on screen and a painting for each scene.",
     },
   ],
   cta: {
@@ -129,8 +129,8 @@ export const CHERUBIM: BibleWord = {
     body: (
       <>
         Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
-        <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. Genesis
-        is free, every chapter.
+        <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. Walk
+        is free for every chapter, and Genesis is free in Sleep too.
       </>
     ),
   },

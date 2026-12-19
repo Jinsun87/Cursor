@@ -95,14 +95,14 @@ export function WordPage({ word: w, others }: { word: BibleWord; others: Pick<Bi
         <h2 id="cta">{w.cta.heading}</h2>
         <p>{w.cta.body}</p>
         <div className="ls-cta-actions">
-          <Link href="/pricing" className="ls-cta-primary">
-            Start your 7-day free trial
+          <Link href="/?tab=walk" className="ls-cta-primary">
+            Listen free in Walk
           </Link>
-          <Link href="/?tab=sleep" className="ls-cta-secondary">
-            Or listen to Genesis free
+          <Link href="/pricing" className="ls-cta-secondary">
+            Or try Sleep free for 7 days
           </Link>
         </div>
-        <p className="ls-cta-note">7 days free on either plan. Cancel any time.</p>
+        <p className="ls-cta-note">Walk is free, no card needed. Sleep comes with Premium: 7 days free on either plan, cancel any time.</p>
       </aside>
 
       <nav className="ls-more" aria-labelledby="more">

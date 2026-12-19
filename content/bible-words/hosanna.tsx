@@ -120,7 +120,7 @@ export const HOSANNA: BibleWord = {
     },
     {
       q: "Where can I hear John 12 read aloud?",
-      a: "In Lampstand, the daily audio Bible. The whole Gospel of John is read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Genesis is free to hear, every chapter.",
+      a: "In Lampstand, the daily audio Bible. The whole Gospel of John is read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Walk is free for every chapter; Sleep is part of Premium, and Genesis is free in both.",
     },
   ],
   cta: {
@@ -129,7 +129,7 @@ export const HOSANNA: BibleWord = {
       <>
         Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
         <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. All 21
-        chapters of John are ready, from &ldquo;In the beginning was the Word&rdquo; to the breakfast by the sea.
+        chapters of John are ready, from &ldquo;In the beginning was the Word&rdquo; to the breakfast by the sea. Walk is free for every chapter.
       </>
     ),
   },

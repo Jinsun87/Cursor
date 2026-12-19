@@ -130,7 +130,7 @@ export const SELAH: BibleWord = {
     },
     {
       q: "Where can I hear the Psalms read aloud?",
-      a: "In Lampstand, the daily audio Bible. All 150 Psalms are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Genesis is free to hear, every chapter.",
+      a: "In Lampstand, the daily audio Bible. All 150 Psalms are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Walk is free for every chapter; Sleep is part of Premium, and Genesis is free in both.",
     },
   ],
   cta: {
@@ -139,7 +139,7 @@ export const SELAH: BibleWord = {
       <>
         Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
         <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. All 150
-        Psalms are ready, and every selah gets its pause.
+        Psalms are ready, and every selah gets its pause. Walk is free for every chapter.
       </>
     ),
   },

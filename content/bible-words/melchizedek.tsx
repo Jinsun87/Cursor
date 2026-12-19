@@ -120,16 +120,16 @@ export const MELCHIZEDEK: BibleWord = {
     },
     {
       q: "Where can I hear Genesis 14 and Psalm 110 read aloud?",
-      a: "In Lampstand, the daily audio Bible. Genesis is free to hear, every chapter, in Walk by day and Sleep by night, and all 150 Psalms are ready too, with the text on screen and a painting for each scene.",
+      a: "In Lampstand, the daily audio Bible. Every chapter is free to hear in Walk by day, and Genesis is free in Sleep by night too; all 150 Psalms are ready as well, with the text on screen and a painting for each scene.",
     },
   ],
   cta: {
-    heading: "Hear Genesis free, every chapter",
+    heading: "Hear every chapter free in Walk",
     body: (
       <>
         Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
         <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. Start
-        with Abraham&apos;s story in Genesis, and go on to the Psalms.
+        with Abraham&apos;s story in Genesis, and go on to the Psalms. Walk is free for every chapter.
       </>
     ),
   },

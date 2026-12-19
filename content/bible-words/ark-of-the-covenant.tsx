@@ -123,7 +123,7 @@ export const ARK_OF_THE_COVENANT: BibleWord = {
     },
     {
       q: "Where can I hear Exodus 25 read aloud?",
-      a: "In Lampstand, the daily audio Bible. All 40 chapters of Exodus are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Genesis is free to hear, every chapter.",
+      a: "In Lampstand, the daily audio Bible. All 40 chapters of Exodus are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Walk is free for every chapter; Sleep is part of Premium, and Genesis is free in both.",
     },
   ],
   cta: {
@@ -132,7 +132,7 @@ export const ARK_OF_THE_COVENANT: BibleWord = {
       <>
         Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
         <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. All 40
-        chapters of Exodus are ready to hear.
+        chapters of Exodus are ready to hear. Walk is free for every chapter.
       </>
     ),
   },

@@ -123,7 +123,7 @@ export const GRACE: BibleWord = {
     },
     {
       q: "Where can I hear John and Philippians read aloud?",
-      a: "In Lampstand, the daily audio Bible. The Gospel of John, Philippians, Exodus and the Psalms are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Genesis is free to hear, every chapter.",
+      a: "In Lampstand, the daily audio Bible. The Gospel of John, Philippians, Exodus and the Psalms are read aloud in Walk by day and Sleep by night, with the text on screen and a painting for each scene. Walk is free for every chapter; Sleep is part of Premium, and Genesis is free in both.",
     },
   ],
   cta: {
@@ -132,7 +132,7 @@ export const GRACE: BibleWord = {
       <>
         Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
         <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. The
-        Gospel of John and Philippians are ready to hear.
+        Gospel of John and Philippians are ready to hear. Walk is free for every chapter.
       </>
     ),
   },

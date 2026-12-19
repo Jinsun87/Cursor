@@ -135,7 +135,7 @@ export const COVENANT: BibleWord = {
     },
     {
       q: "Where can I hear Genesis and Exodus read aloud?",
-      a: "In Lampstand, the daily audio Bible. Genesis is free to hear, every chapter, in Walk by day and Sleep by night. Exodus, the Psalms and the Gospel of John are ready too, with the text on screen and a painting for each scene.",
+      a: "In Lampstand, the daily audio Bible. Every chapter is free to hear in Walk by day, and Genesis is free in Sleep by night too. Exodus, the Psalms and the Gospel of John are ready, with the text on screen and a painting for each scene.",
     },
   ],
   cta: {
@@ -143,8 +143,8 @@ export const COVENANT: BibleWord = {
     body: (
       <>
         Lampstand reads the Bible aloud, chapter by chapter: in <strong>Walk</strong>, a clear voice for your day, and in{" "}
-        <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. Genesis
-        is free, and Exodus is waiting for you.
+        <strong>Sleep</strong>, a slow, quiet reading for the night, with the words on screen and a painting for every scene. Walk
+        is free for every chapter, and Exodus is waiting for you.
       </>
     ),
   },
