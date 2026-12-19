@@ -142,15 +142,17 @@ export function PlanReader() {
   const recorded = SLEEP_CHAPTERS.find((c) => c.slug === slug);
   const walkReady = Boolean(recorded) && (WALK_SECONDS[slug] ?? 0) > 0;
   const sleepReady = Boolean(recorded);
-  // The same rule as the Walk and Sleep tabs: Genesis and the free Psalms are free, other books need Premium.
+  // The same rule as the Walk and Sleep tabs: Walk is free for every chapter; Sleep is free for
+  // Genesis and the free Psalms, and other books need Premium.
   const free = reading ? voiceIsFree(reading.book, reading.chapter) : false;
-  const canPlay = free || premium;
+  const canPlay = free || premium; // Sleep
+  const canPlayMode = (mode: ReadingMode) => mode === "walk" || canPlay;
   const placeVerse = plan?.place.day === dayIndex && plan.place.part === partIndex ? plan.place.verse : 1;
 
   function choose(mode: ReadingMode) {
     if (!reading || !recorded) return;
     if (!(mode === "walk" ? walkReady : sleepReady)) return;
-    if (canPlay) {
+    if (canPlayMode(mode)) {
       audio.open(recorded, { mode, verse: placeVerse });
       return;
     }
@@ -200,7 +202,7 @@ export function PlanReader() {
   const voiceLabel = (mode: ReadingMode, ready: boolean) => {
     const name = mode === "walk" ? "Walk" : "Sleep";
     if (!ready) return `${name} not recorded yet`;
-    return canPlay ? `Play ${name}` : `Unlock ${name}`;
+    return canPlayMode(mode) ? `Play ${name}` : `Unlock ${name}`;
   };
   const note = paid
     ? premium
@@ -214,7 +216,9 @@ export function PlanReader() {
         ? free && !premium
           ? `${reading.book} is free to hear: Walk by day, Sleep by night.`
           : "Your voices are on. Walk is the daytime reading; Sleep is the same chapter at night."
-        : `${describeReadings(day)}. The text is free; hearing ${reading.book} read aloud comes with Premium.`;
+        : walkReady
+          ? `Walk is free: hear ${reading.book} read aloud now. Sleep, the soft night reading, comes with Premium.`
+          : `${describeReadings(day)}. The text is free; the Sleep reading of ${reading.book} comes with Premium.`;
   const lifetimeReady = Boolean(process.env.NEXT_PUBLIC_PADDLE_LIFETIME_PRICE_ID);
 
   return (
@@ -313,7 +317,7 @@ export function PlanReader() {
             </div>
             <p>
               {unlock === "walk" ? "A clear daytime reading of this chapter." : "The same chapter, read slowly for the night."}{" "}
-              Genesis and ten well-loved Psalms are free to hear; other books come with Premium, which includes both voices.
+              Walk is free for every chapter. Sleep, the slow night reading, comes with Premium; Genesis and ten well-loved Psalms are free in Sleep.
             </p>
             <div className="sf-chips" role="group" aria-label="Billing">
               <button type="button" aria-pressed={billing === "annual"} onClick={() => setBilling("annual")}>

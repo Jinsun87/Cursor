@@ -184,7 +184,7 @@ function UpNext({ chapter }: { chapter: SleepChapter }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={next.verses[0].image} alt="" />
           <span>
-            <small>Up next{next && !canListen(next, Boolean(user?.premium)) ? " · Premium" : ""}</small>
+            <small>Up next{next && !canListen(next, Boolean(user?.premium), s.mode) ? " · Premium" : ""}</small>
             <strong>{chapterLabel(next)}</strong>
             <em>{next.kind === "story" ? next.book : next.title}</em>
           </span>

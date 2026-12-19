@@ -22,7 +22,7 @@ export function WelcomeContent() {
         ["Premium quizzes", "The Quiet Room's secret quizzes, ad-free, plus 5,000 coins for lifelines."],
       ]
     : [
-        ["Every Walk and Sleep chapter", "Each book as it is recorded, read briskly by day and softly by night."],
+        ["Every Sleep chapter and story", "Each book read softly for the night, plus Women of the Bible and Bedtime Bible Stories."],
         ["No ads anywhere", "Not while you listen, and not in the quizzes either."],
         ["Premium quizzes", "The Quiet Room's secret quizzes, ad-free, plus 5,000 coins for lifelines."],
         ["Your 7 days are free", "Cancel any time from your profile before the trial ends and you pay nothing."],

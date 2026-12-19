@@ -42,7 +42,7 @@ export const ROWS: Row[] = [
   },
   {
     label: "Free without a card",
-    cells: { lampstand: "Genesis + 10 Psalms", sleepbible: "5 books", dwell: false, abide: "Limited", hallow: "Limited", youtube: true },
+    cells: { lampstand: "Every Walk chapter", sleepbible: "5 books", dwell: false, abide: "Limited", hallow: "Limited", youtube: true },
   },
   {
     label: "Same chapter by day and by night",

@@ -39,3 +39,19 @@ describe("books named differently in the data", () => {
     expect(canListen({ book: "Bedtime Bible Stories", chapter: 4, kind: "story" }, false)).toBe(false);
   });
 });
+
+describe("Walk is free", () => {
+  it("lets anyone hear any chapter of Scripture in Walk", () => {
+    expect(canListen({ book: "Exodus", chapter: 3 }, false, "walk")).toBe(true);
+    expect(canListen({ book: "Psalm", chapter: 13 }, false, "walk")).toBe(true);
+    expect(canListen({ book: "John", chapter: 1 }, false, "walk")).toBe(true);
+  });
+  it("keeps Sleep and the stories behind Premium", () => {
+    expect(canListen({ book: "Exodus", chapter: 3 }, false, "sleep")).toBe(false);
+    expect(canListen({ book: "Exodus", chapter: 3 }, false)).toBe(false);
+    expect(canListen({ book: "Women of the Bible", chapter: 1, kind: "story" }, false, "walk")).toBe(false);
+    expect(canListen({ book: "Genesis", chapter: 1 }, false, "sleep")).toBe(true);
+    expect(canListen({ book: "Psalm", chapter: 23 }, false, "sleep")).toBe(true);
+    expect(canListen({ book: "Exodus", chapter: 3 }, true, "sleep")).toBe(true);
+  });
+});

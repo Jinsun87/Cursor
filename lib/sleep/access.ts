@@ -7,9 +7,9 @@ import { SHELF, STORY_SERIES } from "./books";
 export const FREE_PSALMS: readonly number[] = [4, 23, 27, 34, 46, 62, 63, 91, 121, 139];
 
 /**
- * Who may listen to what. The shelf decides: a book or story series marked `premium` there
- * (Exodus onwards, and the stories) needs Premium; the rest (Genesis) is free. Anything not
- * on the shelf is treated as Premium. The reading plan and every player entry point use this one rule.
+ * Who may listen to what in Sleep. The shelf decides: a book or story series marked `premium`
+ * there (Exodus onwards, and the stories) needs Premium in Sleep; the rest (Genesis) is free.
+ * Anything not on the shelf is treated as Premium. Walk is free for everyone (see canListen).
  */
 export function isPremiumBook(book: string): boolean {
   const shelf = SHELF.find((b) => (b.book ?? b.name) === book) ?? STORY_SERIES.find((s) => s.name === book);
@@ -21,7 +21,16 @@ export function isFreeChapter(book: string, chapter?: number): boolean {
   return (book === "Psalm" || book === "Psalms") && chapter !== undefined && FREE_PSALMS.includes(chapter);
 }
 
-export function canListen(chapter: { book: string; chapter?: number; kind?: string }, premium: boolean): boolean {
+/**
+ * The one rule every player entry point uses. Walk (the daytime reading) is free for every
+ * chapter; Sleep and the stories need Premium beyond Genesis and the free Psalms.
+ */
+export function canListen(
+  chapter: { book: string; chapter?: number; kind?: string },
+  premium: boolean,
+  mode: "walk" | "sleep" = "sleep",
+): boolean {
+  if (mode === "walk" && chapter.kind !== "story") return true;
   if (premium || !isPremiumBook(chapter.book)) return true;
   return chapter.kind !== "story" && isFreeChapter(chapter.book, chapter.chapter);
 }

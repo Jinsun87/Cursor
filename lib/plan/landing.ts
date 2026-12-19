@@ -118,7 +118,7 @@ export function planFaq(): { q: string; a: string }[] {
   return [
     {
       q: "Is this Bible reading plan free?",
-      a: "Yes. The plan and the full text of every chapter are free. Genesis can also be heard free, read aloud in Walk (by day) and Sleep (by night). Voices for other books come with Lampstand Premium as they are recorded.",
+      a: "Yes. The plan, the full text of every chapter and the Walk reading (every recorded chapter read aloud, by day) are all free. Sleep, the same chapters read softly for the night, comes with Lampstand Premium; Genesis and ten well-loved Psalms are free in Sleep too.",
     },
     {
       q: "How long does it take each day?",

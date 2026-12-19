@@ -57,7 +57,7 @@ export function MoreSheet({ open, onClose, anchor }: { open: boolean; onClose: (
           <li>
             <Link href={user?.premium ? "/profile" : "/pricing"} onClick={onClose} className="more-premium">
               <strong>{user?.premium ? "Your Premium" : "Premium"}</strong>
-              <span>{user?.premium ? "Manage your subscription" : "The full Walk and Sleep libraries, no ads"}</span>
+              <span>{user?.premium ? "Manage your subscription" : "The full Sleep library and stories, no ads"}</span>
             </Link>
           </li>
           <li>

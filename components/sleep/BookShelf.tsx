@@ -42,6 +42,8 @@ export function BookShelf({
   const progress = useReadingProgress();
   const { user } = useApp();
   const memberPremium = Boolean(user?.premium);
+  // Walk is free for every book; only Sleep locks Premium books for people without Premium.
+  const gated = mode === "sleep" && !memberPremium;
   const bySlug = new Map(chapters.map((c) => [c.slug, c]));
   // Starts on the list of books; a book's chapters show only once it is opened.
   const [bookSlug, setBookSlug] = useState<string | null>(null);
@@ -66,8 +68,8 @@ export function BookShelf({
   };
 
   // In a Premium book, the chapters someone without Premium may still hear (the free Psalms).
-  const freeHere = (n: number) => Boolean(book?.premium) && !memberPremium && isFreeChapter(book!.book ?? book!.name, n);
-  const freeNote = Boolean(book?.premium) && !memberPremium && book?.slug === "psalm";
+  const freeHere = (n: number) => Boolean(book?.premium) && gated && isFreeChapter(book!.book ?? book!.name, n);
+  const freeNote = Boolean(book?.premium) && gated && book?.slug === "psalm";
 
   if (!book) {
     return (
@@ -77,7 +79,7 @@ export function BookShelf({
           {SHELF.map((b) => {
             const t = tally(b);
             // Premium books look locked only to people without Premium; they can still open them to browse.
-            const locked = b.comingSoon || (b.premium && !memberPremium);
+            const locked = b.comingSoon || (b.premium && gated);
             return (
               <li key={b.slug}>
                 <button
@@ -96,7 +98,7 @@ export function BookShelf({
                     <span className="shelf-book-meta">
                       {b.comingSoon ? (
                         <>
-                          <Padlock /> Premium · coming soon
+                          <Padlock /> {mode === "sleep" ? "Premium · coming soon" : "Coming soon"}
                         </>
                       ) : locked ? (
                         <>
@@ -194,7 +196,7 @@ export function BookShelf({
       </button>
 
       <header className="shelf-head">
-        <Cover book={book} large locked={Boolean(book.premium) && !memberPremium} />
+        <Cover book={book} large locked={Boolean(book.premium) && gated} />
         <div>
           <h3>{book.name}</h3>
           <p>

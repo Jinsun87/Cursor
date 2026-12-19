@@ -33,10 +33,10 @@ export function chapterSlug(book: string, chapter: number): string {
 }
 
 /**
- * Whether a book's Walk and Sleep readings are free: the same rule as the shelf on the Walk
- * and Sleep tabs (lib/sleep/access.ts), so Genesis and the free Psalms are free and other
- * premium books need Premium. Books not on the shelf yet are treated as Premium.
+ * Whether a chapter can be heard without Premium in a mode: the same rule as the Walk and
+ * Sleep tabs (lib/sleep/access.ts). Walk is always free; Sleep is free for Genesis and the
+ * free Psalms, and other books need Premium. Books not on the shelf yet are treated as Premium.
  */
-export function voiceIsFree(book: string, chapter?: number): boolean {
-  return !isPremiumBook(book) || isFreeChapter(book, chapter);
+export function voiceIsFree(book: string, chapter?: number, mode: "walk" | "sleep" = "sleep"): boolean {
+  return mode === "walk" || !isPremiumBook(book) || isFreeChapter(book, chapter);
 }

@@ -45,8 +45,9 @@ export function ReadingLanding({
   const [pick, setPick] = useState<{ chapter: SleepChapter; verse: number }>({ chapter: chapters[0], verse: 1 });
   const { user } = useApp();
   const premium = Boolean(user?.premium);
-  // Tonight's chapter is always one this listener can play: without Premium it stays in Genesis.
-  useEffect(() => setPick(pickNext(chapters.filter((c) => canListen(c, premium)), progress)), [chapters, progress, premium]);
+  // The suggested chapter is always one this listener can play: Walk is free throughout;
+  // Sleep without Premium stays in Genesis and the free Psalms.
+  useEffect(() => setPick(pickNext(chapters.filter((c) => canListen(c, premium, mode)), progress)), [chapters, progress, premium, mode]);
 
   const { chapter, verse } = pick;
   const live = s.chapter?.slug === chapter.slug && s.mode === mode && s.playing;

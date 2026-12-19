@@ -64,7 +64,7 @@ function RegisterForm() {
           <strong className="text-[var(--gold)]">Your place</strong> · one bookmark shared by both, and your streak and reading plan, on every device.
         </li>
       </ul>
-      <p className="mt-3 text-sm text-parchment/60">Free to join. Genesis and ten well-loved Psalms are free to hear.</p>
+      <p className="mt-3 text-sm text-parchment/60">Free to join. Every recorded chapter is free to hear in Walk.</p>
 
       {!accountsAvailable ? <AccountsUnavailable /> : null}
 

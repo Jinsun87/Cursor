@@ -12,10 +12,12 @@ export interface Tier {
 export const PricingTier: Tier[] = [
   {
     name: "Starter",
-    description: "Free forever: Walk and Sleep readings, Calm me, Bible quizzes and Scripture for life\'s struggles.",
+    description: "Free forever: every Walk reading, the reading plan, Calm me, Bible quizzes and Scripture for life\'s struggles.",
     features: [
       "Free forever, no card needed",
-      "Walk and Sleep: whole chapters read aloud, briskly by day or softly by night",
+      "Walk: every recorded chapter read aloud, free, with the text on screen",
+      "Sleep: Genesis and ten well-loved Psalms read softly for the night",
+      "Reading plans for the whole Bible, free to read and hear in Walk",
       "Calm me: a prayer, box breathing, quiet sound, or a line to say",
       "Bible quizzes with a fact after every answer",
       "Scripture for anxiety, grief, anger and more",
@@ -28,12 +30,13 @@ export const PricingTier: Tier[] = [
   },
   {
     name: "Pro",
-    description: "Everything in Lampstand, with no ads, and every new Walk and Sleep chapter as it is released.",
+    description: "Every Sleep chapter and Bible story, read softly for the night, with no ads anywhere.",
     features: [
       "7-day free trial on either plan",
       "$4.99/mo or $39.99/yr (save 33%)",
       "No ads anywhere on Lampstand",
-      "Every Walk and Sleep chapter as new ones are released",
+      "Sleep: every book read softly for the night, with a sleep timer",
+      "Bible stories: Women of the Bible and Bedtime Bible Stories",
       "5,000 bonus coins and a Premium badge",
       "Support independent, Scripture-first work",
     ],

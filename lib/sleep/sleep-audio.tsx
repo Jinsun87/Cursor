@@ -263,7 +263,7 @@ export function SleepAudioProvider({ children }: { children: ReactNode }) {
       // Stories are recorded for Sleep only.
       const nextMode = next.kind === "story" ? "sleep" : (opts.mode ?? "sleep");
       // Every way into the player passes here, so this is where Premium is enforced.
-      if (!canListen(next, premium)) {
+      if (!canListen(next, premium, nextMode)) {
         setLocked({ chapter: next, mode: nextMode });
         return;
       }
@@ -295,7 +295,7 @@ export function SleepAudioProvider({ children }: { children: ReactNode }) {
   const playOn = useCallback((): boolean => {
     const el = audioRef.current;
     const next = chapter && timerMin !== "chapter" ? nextChapter(chapter.slug, mode) : null;
-    if (!el || !next || !canListen(next, premium)) return false;
+    if (!el || !next || !canListen(next, premium, mode)) return false;
     el.src = readingSources(next, mode).audio;
     pendingVerse.current = 0;
     setTime(0);
