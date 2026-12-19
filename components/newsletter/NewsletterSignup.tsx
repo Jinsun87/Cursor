@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
 type Props = {
@@ -15,6 +15,7 @@ type Props = {
 
 /** Email sign-up for the weekly Lampstand newsletter. Kit sends the confirmation email. */
 export function NewsletterSignup({ source, defaultEmail = "", compact = false, cta = "Send me the newsletter" }: Props) {
+  const inputId = useId();
   const [email, setEmail] = useState(defaultEmail);
   const [website, setWebsite] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -63,11 +64,11 @@ export function NewsletterSignup({ source, defaultEmail = "", compact = false, c
 
   return (
     <form onSubmit={submit} className={compact ? "flex flex-col gap-2" : "flex flex-col gap-3 sm:flex-row"} noValidate>
-      <label className="sr-only" htmlFor={`nl-email-${source}`}>
+      <label className="sr-only" htmlFor={inputId}>
         Email address
       </label>
       <input
-        id={`nl-email-${source}`}
+        id={inputId}
         type="email"
         required
         autoComplete="email"

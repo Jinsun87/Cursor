@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
-import { buildIssue, issueDatesUntil } from "@/lib/newsletter/issue";
+import { buildIssue, FIRST_ISSUE_DATE, issueDatesUntil, renderIssueHtml } from "@/lib/newsletter/issue";
+import { ListenSample } from "@/components/newsletter/ListenSample";
 
 export const metadata: Metadata = pageMetadata({
-  title: "The Lampstand Weekly: a free Bible newsletter",
+  title: "The Lampstand Weekly: a free Sunday Bible email for restless nights",
   description:
-    "One email every Sunday: a verse for your week, a chapter to hear read softly, a Bible story to fall asleep to, and a tip for your Bible habit. Free.",
+    "A free Sunday email: a verse for your week, a chapter of the Bible read softly for sleep, and a Bible story to drift off to. Hear Psalm 23 right on the page.",
   path: "/newsletter",
 });
 
@@ -27,21 +28,23 @@ const fmt = (date: string) =>
 export default function NewsletterPage() {
   const past = issueDatesUntil().map((d) => buildIssue(d)).filter((i) => i !== null);
 
+  const sample = past[0] ?? buildIssue(FIRST_ISSUE_DATE);
+
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12">
+    <div className="mx-auto max-w-2xl px-4 py-10 md:py-12">
       <p className="text-sm font-semibold uppercase tracking-wider" style={{ color: "var(--gold)" }}>
-        Free · every Sunday
+        The Lampstand Weekly · free every Sunday
       </p>
-      <h1 className="mt-2 font-display text-4xl leading-tight md:text-5xl">The Lampstand Weekly</h1>
+      <h1 className="mt-2 font-display text-4xl leading-tight md:text-5xl">A quiet Sunday email for anxious days and restless nights</h1>
       <p className="mt-4 text-lg leading-relaxed" style={{ color: "var(--muted)" }}>
-        One short email on Sunday morning, to help you stay with Scripture through the week. No noise, and you can unsubscribe any
-        time.
+        A verse to carry through the week, a chapter of the Bible read softly for sleep, and a Bible story to drift off to. One
+        email, once a week. Unsubscribe any time.
       </p>
 
-      <div className="mt-8">
-        <NewsletterSignup source="newsletter-page" />
+      <div className="mt-7">
+        <NewsletterSignup source="newsletter-page" cta="Send me Sunday’s email" />
         <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
-          We use Kit to send the newsletter. Your email is used only for this newsletter. See our{" "}
+          Free. We use Kit to send it, and your email is used only for this newsletter. See our{" "}
           <Link href="/privacy" className="underline underline-offset-2">
             privacy policy
           </Link>
@@ -49,7 +52,38 @@ export default function NewsletterPage() {
         </p>
       </div>
 
-      <h2 className="mt-14 font-display text-2xl">What&rsquo;s inside each issue</h2>
+      <div className="mt-8">
+        <ListenSample />
+      </div>
+
+      {sample ? (
+        <section className="mt-12" aria-labelledby="sample-heading">
+          <h2 id="sample-heading" className="font-display text-2xl">
+            Here&rsquo;s a recent issue
+          </h2>
+          <div className="relative mt-4 max-h-[560px] overflow-hidden rounded-2xl" style={{ background: "#fffdf8" }}>
+            <div className="p-5 sm:p-8" dangerouslySetInnerHTML={{ __html: renderIssueHtml(sample) }} />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
+              style={{ background: "linear-gradient(rgba(255,253,248,0), #fffdf8 75%)" }}
+            />
+            {past[0] ? (
+              <Link
+                href={`/newsletter/${sample.date}`}
+                className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-5 py-2 text-sm font-semibold text-white"
+                style={{ background: "var(--gold)" }}
+              >
+                Read the whole issue
+              </Link>
+            ) : null}
+          </div>
+          <div className="mt-6">
+            <NewsletterSignup source="newsletter-page" cta="Get the next one" />
+          </div>
+        </section>
+      ) : null}
+
+      <h2 className="mt-14 font-display text-2xl">What&rsquo;s inside every issue</h2>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2">
         {INSIDE.map((item) => (
           <li key={item.title} className="rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "var(--canvas-2)" }}>
